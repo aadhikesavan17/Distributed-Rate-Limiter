@@ -14,4 +14,11 @@ public class DemoController {
     public String testEndpoint() {
         return "Request Allowed! Welcome to the API.";
     }
+    
+    // 10 requests per 30 minutes (1800 seconds -> 10 / 1800 = 0.005556 tokens/sec) - used for url_shortener
+    @RateLimit(capacity = 10, refillRatePerSecond = 0.005556)
+    @GetMapping("/shorten-check")
+    public String checkShortenLimit() {
+        return "Allowed";
+    }
 }
