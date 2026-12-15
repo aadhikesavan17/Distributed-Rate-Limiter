@@ -12,8 +12,7 @@ A reusable rate limiter built with Spring Boot, using the token bucket algorithm
 ## System Architecture
 
 <p align="center">
-  <img width="100%" alt="Token bucket rate limiter with Redis and Lua" src="<img width="1000" height="710" alt="Distributed_rate_limiter" src="https://github.com/user-attachments/assets/40ea7d96-3ed8-45d7-9bfa-0522770410da" />
-" />
+  <img width="100%" alt="Token bucket rate limiter with Redis and Lua" src="https://github.com/user-attachments/assets/40ea7d96-3ed8-45d7-9bfa-0522770410da" />
 </p>
 
 ### How it works
