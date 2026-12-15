@@ -52,10 +52,6 @@ A reusable rate limiter built with Spring Boot, using the token bucket algorithm
 | **Time sent from the app** (`System.currentTimeMillis()`) | Simple | Clock differences between instances can skew refills |
 | **Client ID from API key or IP** | Limits per user when a key is sent | Behind a proxy the IP may be the proxy's address *(verify)* |
 
-### Possible Improvements
-- Use Redis `TIME` inside the Lua script to avoid clock differences between instances
-- Read `X-Forwarded-For` when running behind a gateway
-- Redis Sentinel or Cluster for high availability
 
 ---
 
@@ -128,11 +124,4 @@ mvn spring-boot:run
 
 The service will be available at `http://localhost:8001`.
 
-### 4. Test
 
-```bash
-# The first 10 calls return 200, then 429 with Retry-After
-for i in $(seq 1 12); do
-  curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8001/api/shorten-check
-done
-```
